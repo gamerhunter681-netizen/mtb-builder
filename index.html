@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Build your dream mountain bike. Choose a frame, suspension, wheels, tyres, drivetrain, brakes and cockpit, then preview your custom MTB build.">
+  <meta name="application-name" content="FRAME MTB Builder">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FRAME MTB Builder">
+  <meta property="og:title" content="FRAME — Custom Mountain Bike Builder">
+  <meta property="og:description" content="Choose your MTB frame and components, and preview your custom build as you go.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>FRAME — Custom Mountain Bike Builder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "FRAME MTB Builder",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "description": "Build and preview a custom mountain bike by choosing its frame, suspension, wheels, tyres, drivetrain, brakes and cockpit."
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Frame home"><span class="brand-icon">F</span>FRAME<span class="brand-dot">.</span></a>
+    <nav><a class="nav-link active" href="#builder">Bike builder</a><a class="nav-link" href="#parts">Parts</a></nav>
+    <div class="top-actions"><span class="build-status"><i></i> YOUR BUILD</span><button class="basket-button" id="basketButton" aria-haspopup="dialog" aria-controls="basketDialog"><span aria-hidden="true">♧</span> Basket <b id="basketCount">1</b></button><button class="icon-button" id="resetTop" aria-label="Reset build" title="Reset build">↺</button></div>
+  </header>
+
+  <main id="builder">
+    <section class="intro">
+      <div class="eyebrow"><span>01</span> / THE CUSTOM BIKE BUILDER</div>
+      <h1>Your ride.<br><em>Your rules.</em></h1>
+      <p>Choose your frame, suspension and components. Build an MTB that fits your trails.</p>
+    </section>
+
+    <section class="workspace" aria-label="Bike configurator">
+      <div class="preview-panel">
+        <div class="preview-head"><div><span class="small-label">FRAME BUILDER · LIVE PREVIEW</span><h2 id="bikeName">Trek Roscoe Frame Set <span class="model-tag" id="typeTag">MTB</span></h2></div><span class="step-count">BUILD <b id="progress">01</b> / <span id="totalSteps">07</span></span></div>
+        <div class="bike-stage" id="bikeStage">
+          <div class="stage-grid"></div>
+          <span class="stage-note" id="photoLabel">FRAME ONLY <span>·</span> ADD PARTS TO BUILD</span>
+          <div class="selected-frame-photo"><span class="photo-tag">SELECTED FRAME · PRODUCT PHOTO</span><img id="selectedFrameImage" src="https://media.trekbikes.com/image/upload/c_pad%2Cf_auto%2Cw_690%2Ch_690%2Cq_auto%2Cfl_strip_profile/RoscoeFrameset_22_35870_A_Primary" alt="Trek Roscoe Frame Set" /></div>
+          <div class="stage-caption"><span>Selected frame</span><span class="caption-separator"></span><span id="wheelCaption">Choose your wheels</span></div>
+        </div>
+        <div class="preview-foot"><span>BUILT FOR THE TRAIL.</span><span>FIND YOUR LINE <b>↗</b></span></div>
+      </div>
+
+      <aside class="parts-panel" id="parts">
+        <div class="parts-header"><div><span class="small-label">MAKE IT YOURS</span><h2>Choose your parts<span class="accent">.</span></h2></div><button id="resetButton" class="text-button">Start over <span>↻</span></button></div>
+        <div class="category-list" id="categoryList" role="tablist" aria-label="Bike parts"></div>
+        <div class="selection-heading"><div><span class="selection-index" id="selectionIndex">01</span><h3 id="categoryTitle">Frame</h3></div><span id="categoryMeta">4 FRAMESETS</span></div>
+        <div class="option-list" id="optionList"></div>
+        <div class="summary">
+          <div class="summary-top"><div><span class="small-label">YOUR BUILD</span><div class="selected-count"><strong id="selectedCount">1</strong> of <span id="totalSelections">7</span> parts selected</div></div><div class="total-price"><span>EST. BUILD</span><strong id="totalPrice">£775</strong></div></div>
+          <button class="build-button" id="saveButton">Save your build <span>↗</span></button>
+          <p class="summary-note" id="saveMessage">Choose parts to build up from your frame.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer><span>GOOD BIKES MAKE GOOD DAYS.</span><span>MADE TO MOVE WITH YOU <b>✳</b></span></footer>
+  </main>
+  <dialog class="basket-dialog" id="basketDialog" aria-labelledby="basketTitle">
+    <div class="basket-head"><div><span class="small-label">YOUR PARTS LIST</span><h2 id="basketTitle">Build basket</h2></div><button class="icon-button" id="closeBasket" aria-label="Close basket">×</button></div>
+    <div class="basket-items" id="basketItems"></div>
+    <div class="basket-bottom"><div class="basket-total"><span>ESTIMATED TOTAL</span><strong id="basketTotal">£0</strong></div><p>Prices are estimates. Buy links open the seller’s site; checkout is completed there.</p><button class="text-button basket-clear" id="clearBasket">Clear basket</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
